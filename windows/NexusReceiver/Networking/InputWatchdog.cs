@@ -10,7 +10,7 @@ public sealed class InputWatchdog : IDisposable
 {
     private readonly IVirtualGamepadBackend _backend;
     private readonly int _timeoutMs;
-    private readonly Timer _timer;
+    private readonly System.Threading.Timer _timer;
     private long _lastPacketTicks;
     private volatile bool _active;
 
@@ -20,7 +20,7 @@ public sealed class InputWatchdog : IDisposable
     {
         _backend = backend;
         _timeoutMs = Math.Clamp(timeoutMs, 250, 5000);
-        _timer = new Timer(OnTick, null, Timeout.Infinite, Timeout.Infinite);
+        _timer = new System.Threading.Timer(OnTick, null, Timeout.Infinite, Timeout.Infinite);
     }
 
     public void Arm()
