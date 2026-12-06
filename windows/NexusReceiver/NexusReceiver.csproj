@@ -16,6 +16,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Using Include="System.IO" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.10" />
     <PackageReference Include="QRCoder" Version="1.6.0" />
     <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.1" />
